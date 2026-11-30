@@ -1,32 +1,16 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { useDispatch } from 'react-redux';
-import { cartSlice } from '../store/cartSlice';
 
 const CartListItem = ({ cartItem }) => {
-  const dispatch = useDispatch();
-
-  const increaseQuantity = () => {
-    dispatch(cartSlice.actions.changeQuantity({ productId: cartItem.product.id, amount: 1 }));
-  };
-
-  const decreaseQuantity = () => {
-    dispatch(cartSlice.actions.changeQuantity({ productId: cartItem.product.id, amount: -1 }));
-  };
-
-  const removeItem = () => {
-    dispatch(cartSlice.actions.removeCartItem(cartItem.product.id));
-  };
+  const increaseQuantity = () => {};
+  const decreaseQuantity = () => {};
 
   return (
     <View style={styles.container}>
       <Image source={{ uri: cartItem.product.image }} style={styles.image} />
 
       <View style={styles.contentContainer}>
-        <View style={styles.header}>
-          <Text style={styles.name}>{cartItem.product.name}</Text>
-          <Feather onPress={removeItem} name="trash-2" size={20} color="gray" />
-        </View>
+        <Text style={styles.name}>{cartItem.product.name}</Text>
         <Text style={styles.size}>Size {cartItem.size}</Text>
 
         <View style={styles.footer}>
@@ -43,9 +27,8 @@ const CartListItem = ({ cartItem }) => {
 const styles = StyleSheet.create({
   container: { padding: 10, paddingHorizontal: 20, flexDirection: 'row' },
   contentContainer: { flex: 1, marginLeft: 10 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   image: { width: '40%', aspectRatio: 1 },
-  name: { fontWeight: '500', fontSize: 18, flexShrink: 1 },
+  name: { fontWeight: '500', fontSize: 18 },
   size: { fontSize: 16, color: 'gray' },
   quantity: { marginHorizontal: 10, fontWeight: 'bold', color: 'gray' },
   footer: { marginTop: 'auto', flexDirection: 'row', alignItems: 'center' },

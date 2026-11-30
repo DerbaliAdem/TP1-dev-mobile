@@ -1,43 +1,31 @@
 import { FlatList, View, StyleSheet, Text, Pressable } from 'react-native';
-import { useSelector } from 'react-redux';
+import cart from '../data/cart';
 import CartListItem from '../components/CartListItem';
-import { selectSubtotal, selectDeliveryPrice, selectTotal } from '../store/cartSlice';
 
-const ShoppingCartTotals = () => {
-  const subtotal = useSelector(selectSubtotal);
-  const deliveryFee = useSelector(selectDeliveryPrice);
-  const total = useSelector(selectTotal);
-
-  return (
-    <View style={styles.totalsContainer}>
-      <View style={styles.row}>
-        <Text style={styles.text}>Subtotal</Text>
-        <Text style={styles.text}>{subtotal.toFixed(2)} US$</Text>
-      </View>
-      <View style={styles.row}>
-        <Text style={styles.text}>Delivery</Text>
-        <Text style={styles.text}>{deliveryFee.toFixed(2)} US$</Text>
-      </View>
-      <View style={styles.row}>
-        <Text style={styles.textBold}>Total</Text>
-        <Text style={styles.textBold}>{total.toFixed(2)} US$</Text>
-      </View>
+const ShoppingCartTotals = () => (
+  <View style={styles.totalsContainer}>
+    <View style={styles.row}>
+      <Text style={styles.text}>Subtotal</Text>
+      <Text style={styles.text}>410.00 US$</Text>
     </View>
-  );
-};
+    <View style={styles.row}>
+      <Text style={styles.text}>Delivery</Text>
+      <Text style={styles.text}>10.00 US$</Text>
+    </View>
+    <View style={styles.row}>
+      <Text style={styles.textBold}>Total</Text>
+      <Text style={styles.textBold}>420.00 US$</Text>
+    </View>
+  </View>
+);
 
 const ShoppingCart = () => {
-  const cartItems = useSelector((state) => state.cart.items);
-
   return (
     <>
       <FlatList
-        data={cartItems}
+        data={cart}
         renderItem={({ item }) => <CartListItem cartItem={item} />}
-        keyExtractor={(item) => item.product.id}
-        ListEmptyComponent={<Text style={styles.empty}>Your cart is empty</Text>}
         ListFooterComponent={ShoppingCartTotals}
-        contentContainerStyle={{ paddingBottom: 120 }}
       />
       <Pressable style={styles.button}>
         <Text style={styles.buttonText}>Checkout</Text>
@@ -66,12 +54,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: 'gray',
     fontWeight: '500',
-  },
-  empty: {
-    textAlign: 'center',
-    marginTop: 40,
-    fontSize: 16,
-    color: 'gray',
   },
   button: {
     position: 'absolute',
